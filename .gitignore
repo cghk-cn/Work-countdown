@@ -1,0 +1,32 @@
+# Build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.check/
+
+# Signing / credentials — never commit
+keystore/
+*.keystore
+*.jks
+
+# Binaries — APKs ship as GitHub Release assets, not in the repo
+*.apk
+*.aab
+
+# Logs and agent briefs
+*.log
+AGY_BRIEF.md
+AGY_FOLLOWUP.md
+AGY_FOLLOWUP2.md
+NEON_FIX_BRIEF.md
+NEON_UI_BRIEF.md
+NEON_WAGE_BRIEF.md
+NEON_UPDATE_BRIEF.md
+NEON_CALENDAR_BRIEF.md
+
+# Font binary (auto-downloaded by build.sh from Fontshare when absent)
+app/src/main/res/font/clash_display_medium.otf

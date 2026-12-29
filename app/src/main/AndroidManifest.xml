@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 檢查 GitHub Releases 最新版本及喺 App 內直接下載更新 APK（唔收集資料、冇廣告、冇 analytics） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 下載更新 APK 完成後，透過系統安裝程式安裝更新（Android 8+ 需要此權限宣告） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.WorkCountdown">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustNothing">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 自製唯讀 ContentProvider：只提供私有 updates 目錄內 APK 俾系統安裝程式讀取 -->
+        <provider
+            android:name=".ApkUpdateProvider"
+            android:authorities="com.lapoxa.workcountdown.updateprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
